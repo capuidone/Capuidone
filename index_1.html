@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Capuidone – Siti web per attività</title>
+<meta name="claude:search" content="Sito vetrina di Capuidone, una piccola agenzia che crea siti web per qualsiasi tipo di attività, aiutandosi con l’intelligenza artificiale. Presenta servizi, come si lavora, prezzi e contatti. Stile nero con verde lime, come il logo. Bozza per un profilo aziendale Trustpilot.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#101010;--line:#252525;--text:#fff;--muted:#a8a8a8;--lime:#a3e635;--ink:#000;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:700;font-size:1.5rem;text-decoration:none;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:6px}
+.logo b{color:var(--lime);font-weight:700}
+.logo svg{width:22px;height:22px;margin-top:10px}
+nav{display:flex;gap:22px;align-items:center;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);font-weight:600;padding:13px 26px;border-radius:999px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--text);border:1.5px solid var(--line)}
+nav .btn{padding:9px 20px;color:var(--ink)}
+.hero{padding:84px 0 96px}
+.hero h1{font-size:clamp(2.4rem,7.5vw,5.2rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0 0 24px;max-width:13ch}
+.hero h1 span{color:var(--lime)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 34px}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.025em;line-height:1.15;margin:0 0 14px;font-weight:700}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:2px solid var(--lime)}
+.steps li{padding:0 0 30px 28px;position:relative}
+.steps li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--lime)}
+.steps li:last-child{padding-bottom:0}
+.steps h3{margin:0 0 4px;font-size:1.1rem}
+.steps p{margin:0;color:var(--muted)}
+.price{display:flex;flex-direction:column;gap:14px}
+.price .amt{font-size:2.3rem;font-weight:800;letter-spacing:-.03em}
+.price .amt small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.price ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:.95rem;display:grid;gap:8px}
+.price li::before{content:"✓ ";color:var(--lime);font-weight:700}
+.price.best{border-color:var(--lime)}
+.note{color:var(--muted);font-size:.9rem;margin-top:22px}
+form{display:grid;gap:14px;max-width:520px}
+label{font-size:.9rem;color:var(--muted);display:grid;gap:6px}
+input,textarea{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 15px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px}
+.ok,.err{display:none;font-weight:500;margin:0}
+.ok{color:var(--lime)}
+.err{color:#ff8a80}
+.hp{display:none}
+.btn:disabled{opacity:.6;cursor:wait}
+.privacy{font-size:.85rem;color:var(--muted)}
+.privacy p{margin:0 0 8px}
+.privacy summary{cursor:pointer;text-decoration:underline}
+.privacy details p{margin-top:8px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin-top:8px}
+.info .ic{color:var(--lime);font-size:1.4rem;line-height:1;margin-bottom:14px}
+.info .lb{font-size:.8rem;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+.info a{display:block;text-decoration:none;font-size:1.05rem;line-height:1.9}
+.info a:hover{color:var(--lime)}
+footer .brand{font-weight:700;font-size:1.3rem;color:var(--text)}
+footer .brand b{color:var(--lime)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:640px){nav a:not(.btn){display:none}.hero{padding:48px 0 64px}section{padding:54px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#" aria-label="Capuidone">Capui<b>done</b>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l5 5L21 4"/></svg></a>
+  <nav>
+    <a href="#servizi">Servizi</a><a href="#come">Come lavoriamo</a><a href="#prezzi">Prezzi</a>
+    <a class="btn" href="#contatti">Contattaci</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Il tuo sito web, <span>pronto</span> in pochi giorni.</h1>
+  <p>Creiamo siti web per qualsiasi tipo di attività. Ci aiutiamo con l’intelligenza artificiale per lavorare più in fretta, così i prezzi restano bassi e il risultato è curato.</p>
+  <div class="row"><a class="btn" href="#contatti">Chiedi un preventivo gratuito</a><a class="btn ghost" href="#come">Come funziona</a></div>
+</div>
+</div>
+
+<section id="servizi"><div class="wrap">
+  <h2>Cosa facciamo per la tua attività</h2>
+  <p class="lead">Tutto quello che serve per farti trovare online e far scegliere te ai clienti.</p>
+  <div class="grid">
+    <div class="card"><h3>Sito vetrina</h3><p>Una pagina chiara con orari, indirizzo, foto e presentazione della tua attività. Si legge bene da telefono.</p></div>
+    <div class="card"><h3>Menù, catalogo o listino</h3><p>Piatti, prodotti o servizi con i prezzi, sempre aggiornati e raggiungibili anche con un QR code.</p></div>
+    <div class="card"><h3>Prenotazioni e contatti</h3><p>Pulsanti per chiamare, scrivere su WhatsApp o prenotare un tavolo o un appuntamento, e mappa per trovarti.</p></div>
+    <div class="card"><h3>Modifiche e assistenza</h3><p>Cambia un prezzo, il menù o l’orario? Scrivici e aggiorniamo il sito per te.</p></div>
+  </div>
+</div></section>
+
+<section id="come"><div class="wrap">
+  <h2>Come lavoriamo</h2>
+  <p class="lead">Quattro passaggi, senza complicazioni.</p>
+  <ol class="steps">
+    <li><h3>Ci racconti la tua attività</h3><p>Una chiamata o un messaggio: cosa offri, che stile hai, cosa vuoi che trovino i clienti.</p></li>
+    <li><h3>Prepariamo una bozza</h3><p>Con l’aiuto dell’AI creiamo testi e grafica, poi li rifiniamo a mano.</p></li>
+    <li><h3>La controlli e ci dici cosa cambiare</h3><p>Modifichiamo finché non sei soddisfatto.</p></li>
+    <li><h3>Il sito va online</h3><p>Lo pubblichiamo e restiamo a disposizione per gli aggiornamenti.</p></li>
+  </ol>
+</div></section>
+
+<section id="prezzi"><div class="wrap">
+  <h2>Prezzi</h2>
+  <p class="lead">Il preventivo è gratuito e senza impegno. Il nostro prezzo è ottimo per la qualità del lavoro che offriamo, e lo definiamo insieme a te solo quando decidi di andare avanti.</p>
+  <div class="grid">
+    <div class="card"><h3>Il sito</h3><p>Si paga la realizzazione del sito, una sola volta.</p></div>
+    <div class="card"><h3>Il dominio</h3><p>Oltre al sito si paga anche il dominio, cioè l’indirizzo web della tua attività.</p></div>
+    <div class="card"><h3>La manutenzione</h3><p>Facoltativa: se vuoi, ci occupiamo noi di tenere il sito aggiornato.</p></div>
+  </div>
+</div></section>
+
+<section id="contatti"><div class="wrap contact">
+  <div>
+    <h2>Parliamone</h2>
+    <p class="lead">Scrivici due righe sulla tua attività e ti rispondiamo con un preventivo gratuito.</p>
+    <div class="info">
+      <div><div class="ic" aria-hidden="true">✆</div><div class="lb">TELEFONO</div>
+        <a href="tel:+393208725866">+39 320 872 5866</a><a href="tel:+393317813850">+39 331 781 3850</a></div>
+      <div><div class="ic" aria-hidden="true">◎</div><div class="lb">INSTAGRAM</div>
+        <a href="https://www.instagram.com/capuidone" target="_blank" rel="noopener">@capuidone</a></div>
+      <div><div class="ic" aria-hidden="true">✉</div><div class="lb">EMAIL</div>
+        <a href="mailto:capuidone@gmail.com">capuidone@gmail.com</a></div>
+    </div>
+  </div>
+  <form id="f" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="00b3a9d5-c911-4393-b338-4003d2c4f494">
+    <input type="hidden" name="subject" value="Nuova richiesta dal sito capuidone.it">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <label>Il tuo nome<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Raccontaci della tua attività<textarea name="message" required></textarea></label>
+    <div class="privacy">
+      <p>Usiamo i tuoi dati solo per rispondere alla richiesta.</p>
+      <details>
+        <summary>Informativa privacy</summary>
+        <p><strong>Titolare:</strong> Capuidone, capuidone@gmail.com.</p>
+        <p><strong>Dati e finalità:</strong> trattiamo nome, email e messaggio per risponderti e preparare il preventivo (art. 6, par. 1, lett. b del GDPR). Senza questi dati non possiamo risponderti.</p>
+        <p><strong>Fornitori:</strong> il modulo è gestito da Web3Forms, che ce lo inoltra via email e può registrare dati tecnici come indirizzo IP, browser e ora di invio. La posta è su Gmail (Google) e il sito è ospitato da Vercel. I dati possono essere trattati anche fuori dall’Unione europea.</p>
+        <p><strong>Conservazione:</strong> al massimo 12 mesi dall’ultimo contatto, salvo che diventi cliente o la legge richieda di più.</p>
+        <p><strong>Diritti:</strong> puoi chiedere accesso, correzione, cancellazione, limitazione, portabilità od opporti scrivendo a capuidone@gmail.com. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.</p>
+      </details>
+    </div>
+    <button class="btn" type="submit">Invia richiesta</button>
+    <p class="ok" id="ok" role="status">Richiesta inviata. Ti rispondiamo presto.</p>
+    <p class="err" id="err" role="alert">Invio non riuscito. Riprova o scrivici a capuidone@gmail.com.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="brand">Capui<b>done</b></div></div>
+  <span>© 2026 Capuidone. Tutti i diritti riservati.</span>
+</div></footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var form=this, btn=form.querySelector('button');
+  var ok=document.getElementById('ok'), err=document.getElementById('err');
+  ok.style.display=err.style.display='none';
+  btn.disabled=true; btn.textContent='Invio in corso…';
+  try{
+    var res=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+    var data=await res.json();
+    if(!res.ok||data.success!==true) throw new Error(data.message);
+    form.reset();
+    ok.style.display='block';
+  }catch(x){
+    err.style.display='block';
+  }finally{
+    btn.disabled=false; btn.textContent='Invia richiesta';
+  }
+});
+</script>
+</body>
+</html>
